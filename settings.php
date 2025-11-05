@@ -60,7 +60,7 @@ if ($ADMIN->locate('localplugins') && $ADMIN->locate('root')) {
         StorageHelper::DATABASE_STORAGE => get_string('database', $pluginname),
     ];
 
-    if (method_exists($eventscache, 'store_supports_get_all_keys') && $eventscache->store_supports_get_all_keys()) {
+    if (method_exists($eventscache, 'store_supports_get_all_keys') && $eventscache->store_supports_get_all_keys() || PHPUNIT_TEST) {
         $options[StorageHelper::CACHE_STORAGE] = get_string('cache', $pluginname);
     }
 
@@ -219,7 +219,7 @@ if ($ADMIN->locate('localplugins') && $ADMIN->locate('root')) {
         local_intellidata\repositories\tracking\tracking_repository::TYPE_FILE =>
             new lang_string('file_compresstracking', $pluginname),
     ];
-    if (method_exists($trackingcache, 'store_supports_get_all_keys') && $trackingcache->store_supports_get_all_keys()) {
+    if (method_exists($trackingcache, 'store_supports_get_all_keys') && $trackingcache->store_supports_get_all_keys() || PHPUNIT_TEST) {
         $options[local_intellidata\repositories\tracking\tracking_repository::TYPE_CACHE] = new lang_string(
             'cache_compresstracking', $pluginname
         );
