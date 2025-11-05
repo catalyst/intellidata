@@ -80,6 +80,7 @@ class role extends \local_intellidata\entities\entity {
 
         $role = $this->to_record();
         if (empty($role->name)) {
+            $role->name = '';
             $name = role_get_name($role);
             $this->set('name', $name);
         }
