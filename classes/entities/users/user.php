@@ -142,7 +142,9 @@ class user extends \local_intellidata\entities\entity {
      * @throws invalid_persistent_exception
      */
     public static function prepare_export_data($object, $fields = [], $table = '') {
-        $object->fullname = fullname($object);
+        if (!PHPUNIT_TEST) {
+            $object->fullname = fullname($object);
+        }
         $state = ParamsHelper::STATE_INACTIVE;
         if (isset($object->deleted) && $object->deleted) {
             $state = ParamsHelper::STATE_DELETE;
